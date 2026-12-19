@@ -1,60 +1,35 @@
-# TypeRacer Lite 🚀
+# TypeRacer Lite
 
-TypeRacer Lite is a simple, interactive, and user-friendly typing speed test application designed to help users measure and improve their typing skills.
+A typing-speed test that tells you **exactly what to fix**: your WPM, true accuracy, a keyboard heatmap of the keys you miss most, the words you misspell (and *how*), and a progress graph across tests.
+Plain HTML, CSS and JavaScript. No install, no internet needed, no backend.
 
-Test your typing speed, track accuracy, and challenge yourself to type faster with every attempt.
+## Run it
+Double-click `index.html`. (Or host the folder on GitHub Pages.) Use a real keyboard.
 
-## ✨ Features
+## How the numbers are calculated
+| Metric | Definition |
+|---|---|
+| **WPM** | correctly typed characters (words typed exactly right + their spaces) / 5 / minutes |
+| **Raw WPM** | every character typed / 5 / minutes (mistakes included) |
+| **Accuracy** | correct key presses / all key presses. A mistake you fix with Backspace still counts, because you did press the wrong key |
+| **Final text accuracy** | how many letters of the finished text are right after your corrections |
 
-- Real-time typing speed calculation (WPM).
-- Typing accuracy percentage.
-- Character and word tracking.
-- Countdown timer.
-- Instant typing feedback.
-- Random typing passages.
-- Final performance results.
-- Restart and retry functionality.
-- Clean and responsive user interface.
+Skipping letters (pressing Space early) counts as a mistake on each skipped key.
 
-## 🎯 How It Works
+## What it tells you
+- **Keyboard heatmap**: per-key mistake rate (green = clean, red = trouble), for this test or your last 30 tests. Keys need 3+ presses to be coloured.
+- **Mistake types**: swapped letters (`teh`), wrong letter, missing letter, extra letter, word cut short - with the exact keys involved ("you typed `x` instead of `y`").
+- **Corrected mistakes** are listed too ("hit `x` instead of `h` but fixed it").
+- **Keys, mix-ups and slow words**: your worst keys with the finger that types them, the most common key mix-up, slowest keys (ms between presses) and slowest correctly-typed words.
+- **Improvement tracking**: compares your last 3 tests with the 3 before, key by key ("E: 30% -> 5% improving", "R: getting worse"), plus WPM/accuracy trend and graphs.
+- **Practice my weak keys**: generates words that contain your weakest keys.
+- History is stored in your browser only (`localStorage`); "Clear history" deletes it.
 
-1. Open the TypeRacer Lite application.
-2. Read the displayed typing passage.
-3. Start typing in the input area.
-4. Complete the passage before the timer ends.
-5. View your typing speed, accuracy, and performance results.
-6. Restart and try to beat your previous score.
+## Tests
+```
+node --test tests/          # 18 tests for the engine (WPM, accuracy, classification, history)
+python3 tests/ui_test.py    # 24 browser checks, types a real test with Playwright
+```
 
-## 📊 Performance Metrics
-
-- **WPM:** Words Per Minute.
-- **Accuracy:** Percentage of correctly typed characters.
-- **Time:** Time taken to complete the typing test.
-- **Errors:** Number of incorrectly typed characters.
-
-## 🛠️ Technologies Used
-
-- HTML5
-- CSS3
-- JavaScript
-
-## 🚀 Getting Started
-
-1. Clone this repository:
-
-   ```bash
-   git clone https://github.com/YOUR-USERNAME/typeracer-lite.git
-   ```
-
-2. Open the project folder.
-3. Open `index.html` in your browser.
-4. Start practicing your typing skills!
-
-## 💡 Project Purpose
-
-This project was developed to provide a simple and accessible platform for testing typing speed and improving typing accuracy through interactive practice.
-
-
----
-
-⭐ If you like this project, don't forget to star the repository!
+## Limits
+Lowercase words only (no capitals/punctuation yet); desktop keyboards only.

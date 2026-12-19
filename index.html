@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>TypeRacer Lite - typing speed test</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="top">
+  <h1>TypeRacer <span>Lite</span></h1>
+  <div class="bar">
+    <span class="lbl">Time</span>
+    <div class="seg" id="durations" role="group" aria-label="Test length">
+      <button type="button" data-d="15">15s</button><button type="button" data-d="30" class="on">30s</button><button type="button" data-d="60">60s</button>
+    </div>
+    <button type="button" id="weakBtn" class="ghost" title="Words that contain the keys you miss most">Practice my weak keys</button>
+    <button type="button" id="restart" class="ghost">New test</button>
+  </div>
+</header>
+
+<main>
+  <section id="testView">
+    <div class="live"><span>Time <b id="timeLeft">30</b></span><span>WPM <b id="liveWpm">0</b></span><span id="modeNote" class="muted"></span></div>
+    <div id="box" class="box" tabindex="0" aria-label="Typing area. Click here and start typing.">
+      <div id="words" class="words"></div>
+      <p id="hint" class="hint">Click here and start typing. The timer starts with your first key.</p>
+    </div>
+    <p class="muted small">Space = next word &middot; Backspace = fix the current word &middot; Esc = new test</p>
+  </section>
+
+  <section id="results" hidden>
+    <div class="stats">
+      <div class="stat main"><small>Speed</small><b id="rWpm"></b><span>WPM</span></div>
+      <div class="stat main"><small>Accuracy</small><b id="rAcc"></b><span>% of key presses correct</span></div>
+      <div class="stat"><small>Raw speed</small><b id="rRaw"></b><span>WPM incl. mistakes</span></div>
+      <div class="stat"><small>Final text</small><b id="rFinal"></b><span>% correct after fixes</span></div>
+      <div class="stat"><small>Mistakes</small><b id="rMist"></b><span>wrong key presses</span></div>
+      <div class="stat"><small>Backspaces</small><b id="rBack"></b><span>corrections</span></div>
+    </div>
+    <p id="rTrend" class="trend"></p>
+
+    <article class="card">
+      <div class="cardhead"><h2>Keyboard heatmap</h2>
+        <div class="seg" id="heatTabs"><button type="button" data-h="test" class="on">This test</button><button type="button" data-h="all">All my tests</button></div></div>
+      <div id="kbd" class="kbd"></div>
+      <p class="legend"><i class="sw l0"></i>No mistakes <i class="sw l1"></i>&lt;5% <i class="sw l2"></i>5-10% <i class="sw l3"></i>10-20% <i class="sw l4"></i>20%+ <i class="sw na"></i>Not enough data (needs 3+ presses)</p>
+    </article>
+
+    <article class="card"><h2>What to improve</h2><div id="improve"></div></article>
+    <article class="card"><h2>Words and spellings you got wrong</h2><div id="wordsWrong"></div></article>
+    <article class="card"><h2>Your progress</h2><div id="progress"></div></article>
+
+    <div class="actions">
+      <button type="button" id="again" class="primary">Try again</button>
+      <button type="button" id="practice" class="ghost">Practice my weak keys</button>
+      <button type="button" id="clear" class="ghost danger">Clear history</button>
+    </div>
+  </section>
+</main>
+<footer>All data stays in your browser (localStorage). Nothing is sent anywhere.</footer>
+<script src="js/typing-logic.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
